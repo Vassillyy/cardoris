@@ -2,7 +2,7 @@ import { useState, type FC } from 'react';
 import { ActivityIndicator, Image, Pressable, useWindowDimensions, View } from 'react-native';
 
 import { RootRoute } from '@/app/navigation/rootNavigator/model';
-import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
+import { imageButtonStyles } from '@/shared/ui';
 import type { IHomeScreen } from './HomeScreen.types';
 import {
   ACTIVE_DECK_FRAME,
@@ -16,11 +16,11 @@ import {
   UTILITY_FRAME,
   useHomeImages,
 } from '../model';
-import { ActiveDeck } from './activeDeck/ActiveDeck';
-import { MenuTiles } from './menuTiles/MenuTiles';
-import { PlayerHeader } from './playerHeader/PlayerHeader';
+import { ActiveDeck } from './activeDeck';
+import { MenuTiles } from './menuTiles';
+import { PlayerHeader } from './playerHeader';
 import { getHomeLayout, LOADING_SPINNER_COLOR, styles } from './styles';
-import { UtilityMenu } from './utilityMenu/UtilityMenu';
+import { UtilityMenu } from './utilityMenu';
 
 export const HomeScreen: FC<IHomeScreen> = ({ navigation }) => {
   const { backgroundReady, loading, settleImage } = useHomeImages();
@@ -68,7 +68,12 @@ export const HomeScreen: FC<IHomeScreen> = ({ navigation }) => {
                 style={imageButtonStyles.frame}
               />
             </Pressable>
-            <MenuTiles tiles={MENU_TILES} width={menuWidth} onImageSettled={settleImage} />
+            <MenuTiles
+              tiles={MENU_TILES}
+              actions={{ collection: () => navigation.navigate(RootRoute.Collection) }}
+              width={menuWidth}
+              onImageSettled={settleImage}
+            />
             <ActiveDeck
               frame={ACTIVE_DECK_FRAME}
               name="Стражи рассвета"

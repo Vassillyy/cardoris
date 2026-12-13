@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { getMenuColumnWidth } from '@/shared/ui/menuLayout';
+import { getMenuColumnWidth } from '@/shared/ui';
 
 export const LOADING_SPINNER_COLOR = '#ffd788';
 

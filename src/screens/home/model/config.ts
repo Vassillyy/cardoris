@@ -32,16 +32,19 @@ export const UTILITY_BUTTONS = [
 
 export const MENU_TILES = [
   {
+    id: 'collection',
     label: 'Коллекция', subtitle: '24 / 2 500',
     frame: require('../../../../assets/home-menu/collection-frame.png'),
     icon: require('../../../../assets/home-menu/collection-icon.png'),
   },
   {
+    id: 'decks',
     label: 'Колоды', subtitle: '1 / 10',
     frame: require('../../../../assets/home-menu/decks-frame.png'),
     icon: require('../../../../assets/home-menu/decks-icon.png'),
   },
   {
+    id: 'packs',
     label: 'Магазин', subtitle: '1 доступен',
     frame: require('../../../../assets/home-menu/packs-frame.png'),
     icon: require('../../../../assets/home-menu/packs-icon.png'),

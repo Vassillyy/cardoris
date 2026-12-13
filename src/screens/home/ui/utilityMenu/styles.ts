@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { captionFont, colors } from '@/theme/design';
+import { captionFont, colors } from '@/theme';
 
 const GAP = 5;
 

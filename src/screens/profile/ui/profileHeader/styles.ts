@@ -1,7 +1,8 @@
 import { StyleSheet, type DimensionValue } from 'react-native';
 
-import { captionFont, colors } from '@/theme/design';
+import { captionFont, colors } from '@/theme';
 
+export const EDIT_NICKNAME = require('../../../../../assets/profile/edit-nickname.png');
 export const EXPERIENCE_GRADIENT = ['#fff8be', '#ffe078', '#d89637'] as const;
 export const NICKNAME_SELECTION_COLOR = colors.bronzeBorder;
 

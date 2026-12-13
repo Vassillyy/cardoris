@@ -2,18 +2,19 @@ import type { FC } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, Pressable, Text, View } from 'react-native';
 
-import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
+import { imageButtonStyles } from '@/shared/ui';
 import type { IMenuTiles } from './MenuTiles.types';
 import { DIAMOND_GRADIENT, DIVIDER_GRADIENT, getMenuTilesLayout, styles } from './styles';
 
-export const MenuTiles: FC<IMenuTiles> = ({ tiles, width, onImageSettled }) => {
+export const MenuTiles: FC<IMenuTiles> = ({ tiles, actions, width, onImageSettled }) => {
   const layout = getMenuTilesLayout(width);
 
   return (
     <View style={styles.menu}>
-      {tiles.map(({ label, subtitle, frame, icon }) => (
+      {tiles.map(({ id, label, subtitle, frame, icon }) => (
         <Pressable
-          key={label}
+          key={id}
+          onPress={actions[id]}
           style={({ pressed }) => [styles.button, pressed && imageButtonStyles.pressed]}
         >
           <Image

@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 
-import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
+import { imageButtonStyles } from '@/shared/ui';
 import type { IActiveDeck } from './ActiveDeck.types';
 import { getActiveDeckLayout, styles } from './styles';
 

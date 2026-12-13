@@ -2,7 +2,7 @@ import type { FC } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image, Pressable, Text, View } from 'react-native';
 
-import { BALANCES } from '../../model/config';
+import { BALANCES } from '../../model';
 import type { IPlayerHeader } from './PlayerHeader.types';
 import { getPlayerHeaderLayout, PROFILE_GRADIENT, PROGRESS_GRADIENT, styles } from './styles';
 

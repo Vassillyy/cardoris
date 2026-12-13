@@ -2,12 +2,11 @@ import { useState, type FC } from 'react';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
+import { imageButtonStyles } from '@/shared/ui';
 import type { IProfileHeader } from './ProfileHeader.types';
-import { EXPERIENCE_GRADIENT, getHeaderStyles, NICKNAME_SELECTION_COLOR, styles } from './styles';
+import { EDIT_NICKNAME, EXPERIENCE_GRADIENT, getHeaderStyles, NICKNAME_SELECTION_COLOR, styles } from './styles';
 
 const formatExperience = new Intl.NumberFormat('ru-RU');
-const EDIT_NICKNAME = require('../../../../../assets/profile/edit-nickname.png');
 
 export const ProfileHeader: FC<IProfileHeader> = ({
   avatar, nickname, onNicknameChange, level, experience, nextLevelExperience, width, height,

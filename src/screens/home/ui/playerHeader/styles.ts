@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { captionFont as fontFamily, colors } from '@/theme/design';
+import { captionFont as fontFamily, colors } from '@/theme';
 
 const PLATE_ANGLE = 22;
 const panelBorder = { borderWidth: 1, borderColor: colors.goldBorder };

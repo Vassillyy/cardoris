@@ -1,7 +1,7 @@
 import type { FC } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 
-import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
+import { imageButtonStyles } from '@/shared/ui';
 import type { IUtilityMenu } from './UtilityMenu.types';
 import { getUtilityTitleStyle, styles } from './styles';
 
