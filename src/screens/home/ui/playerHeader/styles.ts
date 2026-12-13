@@ -2,6 +2,8 @@ import { StyleSheet } from 'react-native';
 
 import { captionFont as fontFamily, colors } from '@/theme/design';
 
+const PLATE_ANGLE = 22;
+const panelBorder = { borderWidth: 1, borderColor: colors.goldBorder };
 
 export const PROFILE_GRADIENT = {
   colors: ['#1b2735', '#0a111b', '#141a23'],
@@ -12,8 +14,32 @@ export const PROGRESS_GRADIENT = {
   colors: ['#fff1b9', '#f4a743', '#ba681e'],
 } as const;
 
-export function getHeaderWidthStyle(width: number) {
-  return { width };
+export function getPlayerHeaderLayout(width: number) {
+  const scale = Math.min(1, width / 380);
+  const avatarSize = (Math.min(width * 0.52, 260) - 10 * scale) * 0.324;
+  const avatarWidth = avatarSize * (186 / 200);
+  // The 186 × 200 portrait has 18 px diagonal corners. A rotated square clips all four.
+  const corner = avatarSize * (18 / 200);
+  const clipSize = (avatarWidth + avatarSize - 2 * corner) / Math.SQRT2;
+  const slope = Math.tan((PLATE_ANGLE * Math.PI) / 180);
+  const centerInset = Math.max(avatarSize, 72 * scale) * 0.5 * slope;
+
+  return {
+    header: { width, gap: 10, marginBottom: 12 * scale },
+    profile: { paddingRight: centerInset + 7 * scale, gap: 4 * scale },
+    profilePlateClip: { left: (avatarSize + avatarWidth) / 2 - corner, height: avatarSize - 4 },
+    avatar: { width: avatarSize },
+    avatarClip: { width: clipSize, height: clipSize },
+    avatarImage: { width: avatarWidth, height: avatarSize },
+    nickname: { fontSize: 19 * scale, lineHeight: 22 * scale },
+    levelRow: { gap: 5 * scale, top: 4 * scale, marginRight: 18 * scale * slope },
+    level: { fontSize: 13 * scale, lineHeight: 16 * scale },
+    progressTrack: { height: 5 * scale },
+    currencyPanel: { minWidth: 104 * scale, paddingHorizontal: 4 * scale, paddingVertical: 2 * scale },
+    currencyRow: { minHeight: 22 * scale, paddingVertical: 2 * scale, gap: 2 * scale },
+    currencyControl: { maxWidth: 21 * scale },
+    amount: { fontSize: 13 * scale, lineHeight: 16 * scale },
+  };
 }
 
 export const styles = StyleSheet.create({
@@ -22,48 +48,47 @@ export const styles = StyleSheet.create({
     alignItems: 'stretch',
     justifyContent: 'space-between',
     alignSelf: 'center',
-    marginBottom: 12,
-    gap: 6,
   },
   profile: {
-    width: '52%',
-    maxWidth: 260,
     flexShrink: 1,
     minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingRight: 10,
-    gap: 4,
+  },
+  profilePlateClip: {
+    position: 'absolute',
+    alignSelf: 'center',
+    right: 0,
+    overflow: 'hidden',
   },
   profilePlate: {
-    position: 'absolute',
-    top: 2,
-    bottom: 0,
-    left: '15%',
-    right: 2,
-    borderColor: '#6d5638',
-    borderBottomColor: colors.goldBorder,
-    borderWidth: 1,
+    ...StyleSheet.absoluteFill,
+    ...panelBorder,
+    left: -2,
     borderTopRightRadius: 2,
     borderBottomRightRadius: 5,
-    transform: [{ skewX: '-22deg' }],
+    transformOrigin: 'right top',
+    transform: [{ skewX: `-${PLATE_ANGLE}deg` }],
   },
-  profileText: { flex: 1, minWidth: 0 },
-  avatar: { width: '32.4%', maxWidth: 82, aspectRatio: 1 },
+  profileText: { flexShrink: 1, minWidth: 0 },
+  avatar: { aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
+  avatarClip: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    transform: [{ rotate: '45deg' }],
+  },
+  avatarImage: { transform: [{ rotate: '-45deg' }] },
   image: { width: '100%', height: '100%' },
-  name: { color: colors.headerText, fontFamily, fontSize: 19, lineHeight: 22, includeFontPadding: false },
+  name: { color: colors.headerText, fontFamily, includeFontPadding: false },
   levelRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 5,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: colors.mutedGoldDivider,
   },
-  level: { color: colors.headerText, fontFamily, fontSize: 13, lineHeight: 16, includeFontPadding: false },
+  level: { color: colors.headerText, fontFamily, includeFontPadding: false },
   progressTrack: {
-    flex: 1,
-    maxWidth: 76,
-    height: 5,
+    width: 76,
+    flexShrink: 1,
     overflow: 'hidden',
     backgroundColor: '#201a15',
     borderRadius: 3,
@@ -72,40 +97,30 @@ export const styles = StyleSheet.create({
   },
   progressFill: { width: '80%', height: '100%' },
   currencyPanel: {
+    ...panelBorder,
     width: '30%',
-    minWidth: 104,
     maxWidth: 144,
-    paddingHorizontal: 4,
-    paddingVertical: 2,
     backgroundColor: '#101725ed',
-    borderColor: colors.goldBorder,
-    borderWidth: 1,
     borderRadius: 9,
   },
   currency: {
     flexGrow: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 22,
-    paddingVertical: 2,
-    gap: 2,
   },
   currencyDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.mutedGoldDivider },
-  currencyIcon: { width: '21%', maxWidth: 21, aspectRatio: 1 },
+  currencyIcon: { width: '21%', aspectRatio: 1 },
   amount: {
     flex: 1,
     minWidth: 0,
     color: colors.headerText,
     fontFamily,
-    fontSize: 13,
-    lineHeight: 16,
     includeFontPadding: false,
     fontVariant: ['tabular-nums'],
     textAlign: 'center',
   },
   plus: {
     width: '21%',
-    maxWidth: 21,
     aspectRatio: 1,
     backgroundColor: '#242e3b',
     borderColor: colors.bronzeBorder,

@@ -19,8 +19,8 @@ export const ActiveDeck: FC<IActiveDeck> = ({ frame, name, points, rows, width, 
         onLoadEnd={() => onImageSettled(frame)}
         style={imageButtonStyles.frame}
       />
-      <View style={styles.activeDeckCaption}>
-        <Text style={[styles.activeDeckTitle, layout.title]}>
+      <View style={[styles.activeDeckCaption, layout.caption]}>
+        <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.activeDeckTitle, layout.title]}>
           АКТИВНАЯ КОЛОДА
         </Text>
         <Text style={[styles.activeDeckName, layout.name]}>

@@ -1,9 +1,11 @@
 import { StyleSheet } from 'react-native';
 
+import { getMenuColumnWidth } from '@/shared/ui/menuLayout';
+
 export const LOADING_SPINNER_COLOR = '#ffd788';
 
 export function getHomeLayout(width: number, height: number, logoAreaHeight: number) {
-  const menuWidth = Math.min(width * 0.914, Math.max(48, (height - 40) * 0.49));
+  const menuWidth = getMenuColumnWidth(width, height);
   const logoAspectRatio = 1300 / 887;
   const logoWidth = Math.max(1, Math.min(menuWidth * 0.84, logoAreaHeight * logoAspectRatio));
 

@@ -24,10 +24,10 @@ export const DECK_PREVIEW_ROWS = [
 ];
 
 export const UTILITY_BUTTONS = [
-  { label: 'Задания', icon: require('../../../../assets/home-menu/quests-icon.png') },
-  { label: 'Друзья', icon: require('../../../../assets/home-menu/friends-icon.png') },
-  { label: 'Рынок', icon: require('../../../../assets/home-menu/market-icon.png') },
-  { label: 'Профиль', icon: require('../../../../assets/home-menu/profile-icon.png') },
+  { id: 'quests', label: 'Задания', icon: require('../../../../assets/home-menu/quests-icon.png') },
+  { id: 'friends', label: 'Друзья', icon: require('../../../../assets/home-menu/friends-icon.png') },
+  { id: 'market', label: 'Рынок', icon: require('../../../../assets/home-menu/market-icon.png') },
+  { id: 'profile', label: 'Профиль', icon: require('../../../../assets/home-menu/profile-icon.png') },
 ];
 
 export const MENU_TILES = [

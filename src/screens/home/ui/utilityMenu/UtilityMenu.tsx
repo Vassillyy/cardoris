@@ -5,14 +5,15 @@ import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
 import type { IUtilityMenu } from './UtilityMenu.types';
 import { getUtilityTitleStyle, styles } from './styles';
 
-export const UtilityMenu: FC<IUtilityMenu> = ({ buttons, frame, width, onImageSettled }) => {
+export const UtilityMenu: FC<IUtilityMenu> = ({ buttons, actions, frame, width, onImageSettled }) => {
   const titleStyle = getUtilityTitleStyle(width);
 
   return (
     <View style={styles.utilityMenu}>
-      {buttons.map(({ label, icon }) => (
+      {buttons.map(({ id, label, icon }) => (
         <Pressable
-          key={label}
+          key={id}
+          onPress={actions[id]}
           style={({ pressed }) => [styles.utilityButton, pressed && imageButtonStyles.pressed]}
         >
           <Image

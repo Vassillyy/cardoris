@@ -4,28 +4,33 @@ import { captionFont, colors } from '@/theme/design';
 
 export function getActiveDeckLayout(width: number) {
   const titleSize = Math.min(45, width * 0.043);
-  const cardHeight = width * 0.109;
+  const cardHeight = width * 0.109 + 2;
+  const cardWidth = width * 0.109 * (186 / 200) + 2;
+  const gap = width * 0.004;
+  const rowWidth = 6 * cardWidth + 5 * gap;
 
   return {
-    title: { fontSize: titleSize * 0.62 },
+    caption: { right: rowWidth + width * 0.04 },
+    title: { fontSize: titleSize * 0.62 - 1 },
     name: { fontSize: titleSize },
     points: { fontSize: titleSize * 0.65 },
-    gap: { gap: width * 0.004 },
-    card: { height: cardHeight, width: cardHeight * (186 / 200) },
+    gap: { gap },
+    card: { height: cardHeight, width: cardWidth, borderRadius: cardHeight * 0.14 },
   };
 }
 
 export const styles = StyleSheet.create({
   activeDeck: {
+    width: '100%',
     marginTop: 5,
     aspectRatio: 3,
+    overflow: 'hidden',
   },
   activeDeckCaption: {
     position: 'absolute',
     top: 0,
     bottom: 0,
     left: '4%',
-    width: '30%',
     justifyContent: 'center',
   },
   activeDeckTitle: {
@@ -51,7 +56,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     bottom: 0,
-    left: '34.5%',
     right: '2.5%',
     alignItems: 'center',
     justifyContent: 'center',

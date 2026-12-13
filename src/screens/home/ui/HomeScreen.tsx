@@ -1,7 +1,9 @@
 import { useState, type FC } from 'react';
 import { ActivityIndicator, Image, Pressable, useWindowDimensions, View } from 'react-native';
 
+import { RootRoute } from '@/app/navigation/rootNavigator/model';
 import { imageButtonStyles } from '@/shared/ui/imageButtonStyles';
+import type { IHomeScreen } from './HomeScreen.types';
 import {
   ACTIVE_DECK_FRAME,
   CARDORIS_LOGO,
@@ -20,7 +22,7 @@ import { PlayerHeader } from './playerHeader/PlayerHeader';
 import { getHomeLayout, LOADING_SPINNER_COLOR, styles } from './styles';
 import { UtilityMenu } from './utilityMenu/UtilityMenu';
 
-export const HomeScreen: FC = () => {
+export const HomeScreen: FC<IHomeScreen> = ({ navigation }) => {
   const { backgroundReady, loading, settleImage } = useHomeImages();
   const [screenHeight, setScreenHeight] = useState<number>();
   const [logoAreaHeight, setLogoAreaHeight] = useState(0);
@@ -77,6 +79,7 @@ export const HomeScreen: FC = () => {
             />
             <UtilityMenu
               buttons={UTILITY_BUTTONS}
+              actions={{ profile: () => navigation.navigate(RootRoute.Profile) }}
               frame={UTILITY_FRAME}
               width={menuWidth}
               onImageSettled={settleImage}
